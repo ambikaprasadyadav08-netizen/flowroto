@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.checker-bg {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(45deg, #ececef 25%, transparent 25%),
+    linear-gradient(-45deg, #ececef 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #ececef 75%),
+    linear-gradient(-45deg, transparent 75%, #ececef 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}
+
+.dark .checker-bg {
+  background-color: #16161a;
+  background-image:
+    linear-gradient(45deg, #222228 25%, transparent 25%),
+    linear-gradient(-45deg, #222228 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #222228 75%),
+    linear-gradient(-45deg, transparent 75%, #222228 75%);
+}
+
+.masonry-grid {
+  column-gap: 1rem;
+  column-count: 1;
+}
+
+@media (min-width: 640px) {
+  .masonry-grid {
+    column-count: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .masonry-grid {
+    column-count: 3;
+  }
+}
+
+@media (min-width: 1360px) {
+  .masonry-grid {
+    column-count: 4;
+  }
+}
+
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

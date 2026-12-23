@@ -1,0 +1,6 @@
+{
+  "name": "MediaShare",
+  "description": "Free global stock media marketplace for high-resolution photos, HD/4K wallpapers, transparent PNGs, and short videos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
